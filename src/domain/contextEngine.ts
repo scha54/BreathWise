@@ -3,7 +3,7 @@ import type {
   HouseholdProfile,
   NormalizedContext,
   TimeOfDayBlock,
-} from './types';
+} from './types.ts';
 
 export function resolveTimeOfDay(hour24?: number): TimeOfDayBlock {
   const h = typeof hour24 === 'number' ? hour24 : new Date().getHours();

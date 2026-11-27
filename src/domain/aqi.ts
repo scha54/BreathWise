@@ -1,4 +1,4 @@
-import type { AqiCategory, DataQualityStatus } from './types';
+import type { AqiCategory, DataQualityStatus } from './types.ts';
 
 interface Breakpoint {
   cLow: number;

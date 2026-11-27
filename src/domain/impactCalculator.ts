@@ -1,4 +1,4 @@
-import type { ImpactActionType, ImpactCalculationDetail } from './types';
+import type { ImpactActionType, ImpactCalculationDetail } from './types.ts';
 
 export interface EmissionFactorDefinition {
   actionType: ImpactActionType;

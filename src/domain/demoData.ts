@@ -1,11 +1,11 @@
-import { classifyCpcbAqi, computeCpcbAqiFromPollutants } from './aqi';
+import { classifyCpcbAqi, computeCpcbAqiFromPollutants } from './aqi.ts';
 import type {
   CommunityChallenge,
   DemoScenarioId,
   EnvironmentalSnapshot,
   HouseholdProfile,
   HourlyAqiPoint,
-} from './types';
+} from './types.ts';
 
 export interface CityPreset {
   city: string;

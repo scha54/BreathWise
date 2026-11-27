@@ -6,7 +6,7 @@ import type {
   IndoorCoachTip,
   NormalizedContext,
   PriorityLevel,
-} from './types';
+} from './types.ts';
 
 const PRIORITY_WEIGHT: Record<PriorityLevel, number> = {
   critical: 4,
