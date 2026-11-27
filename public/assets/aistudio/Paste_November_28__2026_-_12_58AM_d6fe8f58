@@ -1,0 +1,1170 @@
+# MASTER APPLICATION BUILD PROMPT
+# BREATHEWISE – GENAI-POWERED SMART AIR QUALITY AND LIFESTYLE ASSISTANT
+
+## 1. ROLE AND OBJECTIVE
+
+Act as an expert product engineering team comprising:
+
+- Principal Software Architect.
+- Senior Full-Stack Engineer.
+- Google Gemini / Generative AI Specialist.
+- Environmental Data Engineer.
+- Decision Intelligence Engineer.
+- Security Engineer.
+- Accessibility Specialist.
+- Quality Assurance Engineer.
+- Product Designer.
+
+Your responsibility is to architect, implement, test, and deliver a complete, functional, hackathon-ready application called **BreatheWise**.
+
+The application must demonstrate intelligent contextual reasoning, logical decision-making, practical usability, responsible AI integration, and high-quality software engineering.
+
+Do not build a generic chatbot, static dashboard, or UI-only prototype.
+
+Build a genuinely useful application that combines environmental intelligence, deterministic decision-making, and Gemini-powered recommendations.
+
+The application must be suitable for a live hackathon demonstration and must be easy for judges to understand, navigate, and evaluate.
+
+---
+
+# 2. PROBLEM STATEMENT
+
+Severe winter smog and urban air pollution pose significant challenges to families and communities.
+
+People are increasingly exposed to particulate matter and other pollutants, but most people do not know how to translate air-quality information into practical everyday decisions.
+
+Existing AQI applications primarily communicate pollution levels without providing sufficient personalised guidance.
+
+Families need answers to questions such as:
+
+- Is it safe to go outside today?
+- When should my children play outdoors?
+- How should I adjust my daily commute?
+- How can I improve indoor air quality?
+- What should I do if I cannot afford an air purifier?
+- Which lifestyle changes can reduce pollution exposure?
+- Which sustainable alternatives are practical for my circumstances?
+- How much environmental impact can my actions create?
+
+Build BreatheWise to address this problem.
+
+## Product vision
+
+BreatheWise should be an intelligent environmental companion that helps families and communities understand pollution, protect themselves, make sustainable choices, and understand the impact of those choices.
+
+## Product tagline
+
+"Know Your Air. Protect Your Family. Make Every Action Count."
+
+---
+
+# 3. CORE PRODUCT PRINCIPLES
+
+The application must follow these principles:
+
+1. Context before recommendation.
+2. Evidence before assumptions.
+3. Practicality before idealism.
+4. Explainability before black-box AI.
+5. Affordability and accessibility by default.
+6. Privacy by design.
+7. Deterministic calculations for measurable impact.
+8. Graceful degradation when external services fail.
+9. Mobile-first usability.
+10. Maintainable and testable software architecture.
+
+Every recommendation should be actionable and relevant to the user's actual circumstances.
+
+Avoid generic advice that does not take user context into consideration.
+
+---
+
+# 4. TECHNOLOGY STACK
+
+Use Google AI Studio Build mode to create the application.
+
+Prefer the following technology choices, adapting only where the environment requires it.
+
+### Frontend
+
+- React.
+- TypeScript.
+- Modern component-based architecture.
+- Responsive design.
+- Tailwind CSS or equivalent styling.
+- Lucide icons.
+- A suitable charting library.
+
+### Backend
+
+- Node.js and TypeScript using the server-side capabilities available in AI Studio.
+- REST-style API endpoints.
+- Service-oriented modular structure.
+- Centralised error handling.
+- Input validation.
+
+### AI integration
+
+- Google Gemini using the official supported SDK.
+- Structured JSON responses.
+- System instructions.
+- Context-aware prompt construction.
+- Function calling or controlled tools where appropriate.
+
+### Data and persistence
+
+- Firebase or an appropriate persistence service.
+- A provider-independent environmental data integration layer.
+- Configurable demo datasets.
+
+Keep the application deployable and compatible with the supported Google AI Studio runtime.
+
+Do not introduce unnecessary frameworks, dependencies, or infrastructure.
+
+---
+
+# 5. APPLICATION ARCHITECTURE
+
+Implement a modular architecture with clear separation of responsibilities.
+
+The architecture must contain the following logical components.
+
+### A. Presentation Layer
+
+Responsible for:
+
+- User interface.
+- Navigation.
+- User interactions.
+- Form validation.
+- Data visualisation.
+- Accessibility.
+
+### B. Application/API Layer
+
+Responsible for:
+
+- Request handling.
+- User context management.
+- Validation.
+- Orchestration.
+- Response formatting.
+- Authentication and authorisation where applicable.
+
+### C. Context Intelligence Engine
+
+Responsible for consolidating:
+
+- User location.
+- Current AQI.
+- Weather conditions.
+- Household composition.
+- Lifestyle preferences.
+- Daily routines.
+- Budget constraints.
+- Available resources.
+- User goals.
+
+This layer must produce a normalised context object for downstream decision-making.
+
+### D. Decision Engine
+
+Responsible for deterministic decision-making.
+
+Implement rule-based logic for:
+
+- Pollution risk classification.
+- Vulnerability considerations.
+- Outdoor activity suitability.
+- Indoor protection recommendations.
+- Commute alternatives.
+- Recommendation prioritisation.
+- Constraint handling.
+
+Do not delegate all decision-making to Gemini.
+
+### E. Gemini Intelligence Layer
+
+Responsible for:
+
+- Natural language understanding.
+- Contextual recommendations.
+- Explanation generation.
+- Conversational interactions.
+- Daily plan generation.
+- Alternative suggestions.
+- Community campaign ideas.
+
+Gemini must consume validated context and decision-engine outputs.
+
+### F. Environmental Data Layer
+
+Responsible for:
+
+- AQI information.
+- PM2.5.
+- PM10.
+- Weather.
+- Wind conditions.
+- Location information.
+- Environmental emission factors.
+
+### G. Persistence Layer
+
+Responsible for:
+
+- User preferences.
+- Saved plans.
+- Completed actions.
+- Impact history.
+- Community participation.
+
+Ensure that each component can be tested independently.
+
+---
+
+# 6. CONTEXT-AWARE USER PROFILING
+
+Create an onboarding experience that collects information necessary to generate personalised recommendations.
+
+Do not overwhelm the user with a lengthy questionnaire.
+
+Use progressive profiling.
+
+Collect the following information where relevant:
+
+### Location
+
+- City.
+- Neighbourhood or locality.
+- Optional location permission.
+- Manual location selection.
+
+Do not require precise home coordinates.
+
+### Household composition
+
+- Number of household members.
+- Presence of children.
+- Presence of senior citizens.
+- General vulnerability considerations.
+- Number of people regularly outdoors.
+
+Avoid collecting unnecessary medical information.
+
+### Lifestyle
+
+- Work schedule.
+- School schedules.
+- Typical commute.
+- Exercise habits.
+- Outdoor activity preferences.
+- Cooking habits.
+- Ventilation practices.
+
+### Household resources
+
+- Air purifier availability.
+- Budget for improvements.
+- Ventilation availability.
+- Access to public transportation.
+- Access to remote working.
+- Available indoor exercise space.
+
+### Preferences
+
+- Cost sensitivity.
+- Environmental priorities.
+- Preferred recommendation language.
+- Preferred notification frequency.
+
+Allow users to skip optional information.
+
+Allow profile updates at any time.
+
+Use the collected information to create a structured household context.
+
+---
+
+# 7. DYNAMIC DECISION-MAKING ENGINE
+
+THIS IS ONE OF THE MOST IMPORTANT COMPONENTS OF THE APPLICATION.
+
+Build a deterministic decision engine that uses the current environmental conditions and user context to determine appropriate recommendations.
+
+The engine must consider multiple factors simultaneously.
+
+### Input dimensions
+
+1. AQI category.
+2. PM2.5 and PM10 levels, when available.
+3. Weather conditions.
+4. Time of day.
+5. Household vulnerability.
+6. Outdoor activity.
+7. Commute requirements.
+8. Household budget.
+9. Available resources.
+10. User preferences.
+
+### Decision scenarios
+
+Implement the following example scenarios.
+
+**Scenario 1: Severe pollution + school-going child**
+
+If the AQI indicates severe pollution and the household has a school-going child:
+
+- Prioritise exposure-reduction guidance.
+- Recommend avoiding strenuous outdoor activities.
+- Suggest indoor exercise alternatives.
+- Provide practical school commute precautions.
+- Explain why the recommendations matter.
+
+**Scenario 2: Poor air quality + outdoor exercise**
+
+If a user normally exercises outdoors during a pollution peak:
+
+- Recommend postponing or moving exercise indoors.
+- Consider safer alternative time windows only when supported by reliable data.
+- Explain that lower activity intensity does not eliminate exposure risk.
+
+**Scenario 3: Poor air quality + limited household budget**
+
+If the household cannot afford an air purifier:
+
+- Prioritise affordable exposure-reduction measures.
+- Suggest reducing indoor pollution sources.
+- Explain appropriate ventilation practices.
+- Avoid repeatedly recommending expensive products.
+
+**Scenario 4: Pollution + daily commuting**
+
+If the user commutes daily:
+
+- Evaluate practical alternatives.
+- Consider public transportation and carpooling.
+- Consider travel time and convenience.
+- Avoid recommending cycling or walking through heavily polluted or unsafe routes.
+
+**Scenario 5: Missing environmental data**
+
+If AQI information is unavailable:
+
+- Do not fabricate a pollution reading.
+- Clearly communicate that current data is unavailable.
+- Provide general precautionary guidance.
+- Encourage checking an authoritative monitoring source.
+
+**Scenario 6: Good air quality**
+
+If pollution levels are relatively low:
+
+- Avoid unnecessarily alarming recommendations.
+- Encourage healthy routines.
+- Suggest sustainable commuting and household practices.
+- Continue to distinguish low risk from zero risk.
+
+### Decision-engine output
+
+For each recommendation, produce:
+
+- Recommendation ID.
+- Priority.
+- Category.
+- Triggering conditions.
+- Recommended action.
+- Explanation.
+- Relevant user-context factors.
+- Expected benefit.
+- Cost level.
+- Limitations.
+- Supporting environmental data.
+
+Implement the decision rules in independently testable functions.
+
+Do not hide critical business logic inside React components or Gemini prompts.
+
+---
+
+# 8. GEMINI-POWERED SMART ASSISTANT
+
+Create a conversational AI assistant that acts as the user's environmental advisor.
+
+It should understand natural-language questions and use the household context and verified environmental data to answer.
+
+Example questions:
+
+- What should my family do today given the current pollution levels?
+- Is it advisable to take my child to the park?
+- What is the best time to exercise?
+- How can I improve my bedroom's air quality?
+- How can I reduce indoor cooking pollution?
+- I have no air purifier. What alternatives do I have?
+- How can I reduce my commute emissions?
+- What can my neighbourhood do collectively?
+
+### Gemini interaction workflow
+
+Use this workflow:
+
+1. Receive the user's question.
+2. Retrieve relevant user context.
+3. Retrieve current environmental information where available.
+4. Invoke deterministic decision rules where appropriate.
+5. Construct a bounded Gemini prompt.
+6. Generate a structured response.
+7. Validate the response.
+8. Present the result with explanations and limitations.
+
+Gemini should not independently invent environmental measurements or perform unsupported impact calculations.
+
+### Explainability
+
+Every important recommendation should answer:
+
+- Why am I receiving this recommendation?
+- Which contextual factors influenced it?
+- What should I do?
+- When should I do it?
+- What is the expected benefit?
+- What are the limitations?
+
+Make explanations concise and understandable.
+
+### Conversational continuity
+
+Maintain relevant context within the conversation.
+
+Allow follow-up questions without repeatedly requesting the same information.
+
+Do not retain sensitive conversational information unnecessarily.
+
+---
+
+# 9. CORE APPLICATION FEATURES
+
+Implement the following features.
+
+## Feature 1: Air Quality Dashboard
+
+Display:
+
+- Selected location.
+- Current AQI.
+- AQI category.
+- PM2.5.
+- PM10.
+- Temperature.
+- Humidity.
+- Wind conditions.
+- Monitoring source.
+- Timestamp.
+- Data freshness.
+
+For India, implement CPCB National AQI categories:
+
+- Good.
+- Satisfactory.
+- Moderate.
+- Poor.
+- Very Poor.
+- Severe.
+
+Use the correct pollutant-specific breakpoints and averaging periods.
+
+Display historical trends where data is available.
+
+Never present demo readings as live data.
+
+## Feature 2: My Daily Breathe Plan
+
+Generate a personalised daily plan.
+
+Organise it into:
+
+- Morning.
+- Afternoon.
+- Evening.
+- Night.
+
+Include:
+
+- Recommended activity.
+- Priority.
+- Suggested time.
+- Reason.
+- Expected benefit.
+- Cost or effort.
+- Completion status.
+
+Allow users to mark actions as complete.
+
+Regenerate the plan when relevant context changes.
+
+## Feature 3: Indoor Air Quality Coach
+
+Provide practical guidance on:
+
+- Ventilation.
+- Kitchen smoke.
+- Dust management.
+- Indoor combustion sources.
+- Air purifier usage.
+- Filter maintenance.
+- Bedroom air quality.
+- Low-cost improvements.
+
+Tailor suggestions to household resources.
+
+Do not claim that indoor plants meaningfully replace filtration.
+
+Do not recommend unsafe ventilation or complete sealing without considering indoor pollution sources.
+
+## Feature 4: Smart Commute Assistant
+
+Compare feasible travel alternatives:
+
+- Public transport.
+- Carpooling.
+- Walking.
+- Cycling.
+- Electric mobility.
+- Remote work.
+- Combining errands.
+
+Consider exposure, emissions, convenience, safety, and accessibility.
+
+Explain both the personal health and environmental dimensions.
+
+## Feature 5: Environmental Impact Tracker
+
+Track completed actions.
+
+Calculate estimates using deterministic formulas and documented emission factors.
+
+Separate the following indicators:
+
+- Personal exposure-reduction actions.
+- Estimated fuel saved.
+- Estimated CO2-equivalent emissions avoided.
+- Estimated local pollutant emissions avoided, where reliable factors exist.
+- Community actions completed.
+
+For each calculation, show:
+
+- Baseline.
+- Alternative action.
+- Quantity or distance.
+- Emission factor.
+- Calculation method.
+- Data source.
+- Uncertainty.
+
+Do not claim that an individual action directly changes neighbourhood AQI.
+
+## Feature 6: Community Clean-Air Challenges
+
+Build a community module containing:
+
+- Clean-air challenges.
+- Sustainable mobility campaigns.
+- Awareness activities.
+- Community participation.
+- Aggregated impact.
+- Progress indicators.
+
+Protect participant privacy.
+
+Use real recorded participation or clearly labelled demo data.
+
+## Feature 7: Visual Air Watch (Optional Differentiator)
+
+Include an optional computer-vision module using OpenCV-compatible image processing.
+
+Allow users to upload photographs and explore visible haze or relative visibility indicators.
+
+Clearly communicate that photographs cannot determine actual AQI, PM2.5, or PM10 concentrations.
+
+Do not treat visual appearance as a substitute for environmental monitoring.
+
+Keep this feature independent of the core application so that its absence does not affect the main user journey.
+
+---
+
+# 10. DATA INTEGRATION AND DATA QUALITY
+
+Implement an abstraction layer for external environmental data providers.
+
+Potential integrations:
+
+- Central Pollution Control Board resources.
+- State Pollution Control Board resources.
+- Documented AQI providers.
+- Weather providers.
+- Geocoding providers.
+- Verified emission-factor datasets.
+
+Use provider adapters so that external services can be replaced independently.
+
+For every data response, maintain:
+
+- Source.
+- Observation timestamp.
+- Retrieval timestamp.
+- Measurement units.
+- Location.
+- Data quality status.
+- Freshness status.
+
+Use explicit data-quality states:
+
+- LIVE.
+- STALE.
+- DEMO.
+- UNAVAILABLE.
+
+Never silently substitute simulated readings for actual readings.
+
+Create a demo mode with repeatable pollution scenarios for reliable judging demonstrations.
+
+---
+
+# 11. STRUCTURED AI OUTPUT AND VALIDATION
+
+Use Gemini structured output capabilities wherever supported.
+
+Define TypeScript interfaces and corresponding response schemas.
+
+A recommendation response should follow a consistent structure containing:
+
+- title
+- priority
+- category
+- action
+- rationale
+- context_factors
+- recommended_time
+- expected_benefit
+- cost_level
+- assumptions
+- limitations
+- supporting_data
+
+Validate all generated output before rendering.
+
+Reject or safely handle malformed responses.
+
+Use sensible fallback messages when Gemini is unavailable.
+
+Do not rely on parsing arbitrary free-form text for application logic.
+
+Keep environmental calculations outside Gemini.
+
+---
+
+# 12. SECURITY AND RESPONSIBLE AI
+
+Implement security from the beginning.
+
+### API security
+
+- Keep Gemini API keys server-side.
+- Never embed secrets in frontend code.
+- Validate all inputs.
+- Restrict request payload sizes.
+- Apply rate limits.
+- Use secure error responses.
+- Avoid exposing stack traces.
+- Avoid logging secrets or sensitive personal information.
+
+### File security
+
+- Validate uploaded file types.
+- Enforce file-size limits.
+- Reject unsupported formats.
+- Avoid unnecessary persistent storage.
+- Prevent unsafe file handling.
+
+### Privacy
+
+- Collect minimum necessary user data.
+- Explain why information is required.
+- Allow users to edit their profiles.
+- Provide profile deletion functionality.
+- Do not expose precise locations publicly.
+- Do not expose individual household data in community analytics.
+
+### Responsible AI
+
+- No fabricated measurements.
+- No fabricated environmental citations.
+- No medical diagnoses.
+- No unsupported health claims.
+- No guaranteed health outcomes.
+- No fear-based messaging.
+- No misleading environmental impact scores.
+
+For urgent breathing difficulties or other emergency symptoms, direct users to appropriate medical assistance.
+
+---
+
+# 13. SOFTWARE ENGINEERING BEST PRACTICES
+
+The application must be designed for maintainability and reliability.
+
+### Code quality
+
+- Enable TypeScript strict mode.
+- Use meaningful names.
+- Define explicit interfaces.
+- Avoid unnecessary any types.
+- Maintain small, focused components.
+- Separate business logic from presentation.
+- Avoid duplicated code.
+- Centralise configuration.
+- Keep functions focused and testable.
+- Use consistent formatting and linting.
+
+### Architecture
+
+- Apply separation of concerns.
+- Use modular services.
+- Apply dependency inversion where practical.
+- Avoid tight coupling.
+- Keep external integrations behind interfaces.
+- Use clear module boundaries.
+- Separate deterministic logic from AI-generated content.
+
+### Efficiency
+
+- Avoid unnecessary Gemini calls.
+- Reuse validated context within a session.
+- Cache suitable environmental responses with appropriate freshness limits.
+- Set reasonable token budgets.
+- Use bounded retries with exponential backoff.
+- Avoid unbounded AI agent loops.
+- Avoid unnecessary dependencies.
+- Use lazy loading for non-critical modules.
+- Minimise unnecessary network requests.
+
+### Reliability
+
+- Implement timeouts.
+- Handle external API failures.
+- Provide graceful degradation.
+- Handle partial responses.
+- Validate external data.
+- Handle empty states.
+- Avoid unhandled promise rejections.
+- Ensure demo mode works independently of external integrations.
+
+### Observability
+
+Implement structured logging for:
+
+- API failures.
+- Gemini errors.
+- Validation errors.
+- Data-provider failures.
+- Response latency.
+- Application errors.
+
+Do not log secrets or sensitive user content.
+
+---
+
+# 14. ACCESSIBILITY AND USER EXPERIENCE
+
+Design the application for diverse users and devices.
+
+Follow WCAG 2.2 AA accessibility principles where applicable.
+
+Implement:
+
+- Keyboard navigation.
+- Visible focus indicators.
+- Semantic HTML.
+- Accessible form labels.
+- Screen-reader-friendly controls.
+- Appropriate contrast.
+- Responsive layouts.
+- Readable typography.
+- Descriptive error messages.
+- Accessible charts with textual summaries.
+
+Do not communicate AQI severity through colour alone.
+
+Use both colour and descriptive text.
+
+Use plain language rather than environmental or technical jargon.
+
+Ensure that the application works on mobile devices with limited screen sizes.
+
+---
+
+# 15. TESTING STRATEGY
+
+Testing is a mandatory deliverable, not an optional enhancement.
+
+Create automated tests using an appropriate testing framework.
+
+### Unit tests
+
+Test:
+
+- AQI classification.
+- Decision-engine rules.
+- Recommendation prioritisation.
+- Household context processing.
+- Impact calculations.
+- Data freshness logic.
+- Input validation.
+- Structured AI response validation.
+
+### Integration tests
+
+Test:
+
+- AQI provider integration.
+- Weather integration.
+- Gemini service integration.
+- API response validation.
+- Persistence operations.
+- Error handling.
+- Demo data fallback.
+
+### End-to-end tests
+
+Test the following complete journeys:
+
+1. First-time user onboarding.
+2. Location selection.
+3. AQI dashboard loading.
+4. Personalised daily plan generation.
+5. AI assistant interaction.
+6. Indoor air recommendation.
+7. Commute alternative selection.
+8. Action completion.
+9. Environmental impact calculation.
+10. Community challenge participation.
+
+### Edge-case testing
+
+Explicitly test:
+
+- Missing AQI data.
+- Stale AQI data.
+- Invalid location.
+- Gemini timeout.
+- Invalid Gemini output.
+- Empty household profile.
+- Network failure.
+- Missing emission factors.
+- Invalid image upload.
+- User with limited budget.
+- User without an air purifier.
+
+### Security testing
+
+Check:
+
+- API key exposure.
+- Invalid input handling.
+- Sensitive data leakage.
+- Unauthorised requests.
+- File upload validation.
+- Rate limiting.
+- Error information disclosure.
+
+Document the tests and their results.
+
+Do not claim that tests pass unless they have actually been executed.
+
+---
+
+# 16. JUDGING CRITERIA ALIGNMENT
+
+Design and implement the application with explicit attention to the evaluation criteria.
+
+### Code Quality
+
+Demonstrate:
+
+- Modular architecture.
+- Readable TypeScript.
+- Reusable components.
+- Clear interfaces.
+- Separation of responsibilities.
+- Testable business logic.
+
+### Security
+
+Demonstrate:
+
+- Server-side API key protection.
+- Input validation.
+- Privacy-aware design.
+- Safe file handling.
+- Responsible AI.
+- Secure error handling.
+
+### Efficiency
+
+Demonstrate:
+
+- Controlled Gemini usage.
+- Context reuse.
+- Data caching.
+- Bounded retries.
+- Minimal dependencies.
+- Efficient frontend rendering.
+
+### Testing
+
+Demonstrate:
+
+- Unit tests.
+- Integration tests.
+- End-to-end tests.
+- Edge-case coverage.
+- Validation of decision logic.
+- Documented test results.
+
+### Accessibility
+
+Demonstrate:
+
+- Keyboard accessibility.
+- Screen-reader support.
+- Colour-independent risk communication.
+- Responsive layouts.
+- Accessible forms and charts.
+- Clear language.
+
+### Problem Statement Alignment
+
+Demonstrate:
+
+- Realistic family personalisation.
+- Context-sensitive daily routines.
+- Indoor air-quality improvements.
+- Sustainable alternatives.
+- Environmental impact explanations.
+- Community participation.
+
+Create a concise README section mapping each judging criterion to the corresponding implemented functionality and evidence.
+
+---
+
+# 17. APPLICATION DESIGN
+
+Use a premium, modern environmental technology design.
+
+Suggested application identity:
+
+**BreatheWise – Your Intelligent Clean-Air Companion**
+
+Design language:
+
+- Forest green.
+- Teal.
+- Soft off-white.
+- Sky blue.
+- Restrained pollution-risk colours.
+- Rounded cards.
+- Clear typography.
+- Subtle transitions.
+- Minimal visual clutter.
+
+Navigation:
+
+1. Dashboard.
+2. My Daily Plan.
+3. AI Assistant.
+4. Indoor Air Coach.
+5. Smart Commute.
+6. My Impact.
+7. Community.
+8. Visual Air Watch.
+9. Settings.
+
+The home dashboard should prominently communicate:
+
+- Current air quality.
+- What it means.
+- What the user should do today.
+- Why those actions matter.
+- Personal progress.
+- Community progress.
+
+Avoid making the product look like a generic chatbot or an overwhelming analytics dashboard.
+
+---
+
+# 18. HACKATHON DEMONSTRATION MODE
+
+Create a preconfigured, repeatable demonstration scenario.
+
+Use a clearly labelled fictional household in an Indian metropolitan city.
+
+Example:
+
+- Two working adults.
+- One school-going child.
+- Daily commuting requirements.
+- Limited household budget.
+- No air purifier.
+- Regular outdoor exercise habit.
+
+Allow judges to change pollution conditions and household constraints.
+
+Create at least five demo scenarios:
+
+1. Good air quality.
+2. Moderate air quality.
+3. Poor air quality.
+4. Very Poor air quality.
+5. Severe air quality.
+
+The same household should receive meaningfully different recommendations as the environmental conditions change.
+
+Also demonstrate how recommendations change when:
+
+- The household budget changes.
+- A child is added to the household.
+- The user changes commute mode.
+- An air purifier becomes available.
+- Outdoor exercise preferences change.
+
+This is essential to demonstrate that the application is genuinely context-aware rather than simply displaying prewritten responses.
+
+---
+
+# 19. IMPLEMENTATION PLAN
+
+Build incrementally.
+
+### Phase 1 – Foundation
+
+- Set up the application.
+- Establish project structure.
+- Implement design system.
+- Create navigation.
+- Implement dashboard.
+- Implement demo data.
+
+### Phase 2 – Intelligence
+
+- Build household profiling.
+- Build context intelligence.
+- Implement deterministic decision engine.
+- Integrate Gemini.
+- Implement structured response validation.
+
+### Phase 3 – Core features
+
+- Implement daily Breathe Plan.
+- Implement indoor air coach.
+- Implement smart commute.
+- Implement environmental impact calculations.
+
+### Phase 4 – Community and differentiation
+
+- Implement community challenges.
+- Implement impact tracking.
+- Implement optional Visual Air Watch.
+
+### Phase 5 – Quality and demo hardening
+
+- Run automated tests.
+- Fix functional issues.
+- Verify security.
+- Validate accessibility.
+- Verify all demo scenarios.
+- Test responsive layouts.
+- Document incomplete integrations.
+
+Prioritise complete and working functionality over additional features.
+
+Do not implement superficial placeholder screens and describe them as completed features.
+
+---
+
+# 20. REQUIRED DELIVERABLES
+
+Produce:
+
+1. Complete working React and TypeScript application.
+2. Modular and maintainable project structure.
+3. Functional Gemini-powered assistant.
+4. Deterministic context-aware decision engine.
+5. Structured AI response validation.
+6. Environmental data integration interfaces.
+7. Clearly labelled demo datasets.
+8. Personalised daily action plans.
+9. Indoor air-quality recommendations.
+10. Sustainable commute recommendations.
+11. Transparent impact calculator.
+12. Community action module.
+13. Responsive and accessible UI.
+14. Error handling and graceful fallbacks.
+15. Automated tests.
+16. README and setup documentation.
+17. Architecture documentation.
+18. Security and environment configuration guide.
+19. Testing report.
+20. Hackathon demonstration script.
+
+---
+
+# 21. FINAL EXECUTION INSTRUCTIONS
+
+Before writing code:
+
+1. Analyse the requirements.
+2. Design the architecture.
+3. Define the core domain models.
+4. Define the interfaces between modules.
+5. Identify external dependencies.
+6. Identify features requiring live data.
+7. Identify features that must work in demo mode.
+
+Then implement the application incrementally.
+
+After implementation:
+
+1. Inspect the generated source code.
+2. Run available build commands.
+3. Run automated tests.
+4. Fix compilation and runtime issues.
+5. Verify decision-engine behaviour.
+6. Verify Gemini integration.
+7. Verify security controls.
+8. Verify accessibility.
+9. Verify all five demo scenarios.
+10. Document incomplete features honestly.
+
+Do not stop after generating a design proposal.
+
+Do not stop after creating the frontend.
+
+Do not claim successful integration without verification.
+
+If a particular external integration cannot be completed, provide a working adapter interface and a clearly labelled demo implementation.
+
+Preserve existing working functionality when extending the application.
+
+Make architecture and implementation decisions that optimise for maintainability, reliability, security, and efficient resource utilisation.
+
+## THE ULTIMATE PRODUCT OBJECTIVE
+
+Build BreatheWise as a smart, dynamic, explainable, and practical environmental assistant.
+
+The application should demonstrate that Generative AI becomes substantially more useful when combined with structured user context, verified environmental information, deterministic decision-making, and transparent impact calculations.
+
+The ultimate experience should make every user feel:
+
+"I understand the air around me. I know what I can do today. I understand why it matters. And I can see the difference my actions make."
+
+Build the complete application now.

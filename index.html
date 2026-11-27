@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        function isExt(err, file) {
+          var f = typeof file === 'string' ? file : '';
+          if (
+            f.indexOf('chrome-extension://') === 0 ||
+            f.indexOf('moz-extension://') === 0 ||
+            f.indexOf('safari-extension://') === 0
+          ) {
+            return true;
+          }
+          var s = err && typeof err.stack === 'string' ? err.stack : '';
+          var m =
+            typeof err === 'string'
+              ? err
+              : err && typeof err.message === 'string'
+                ? err.message
+                : '';
+          return (
+            s.indexOf('chrome-extension://') !== -1 ||
+            s.indexOf('moz-extension://') !== -1 ||
+            /failed to connect to metamask/i.test(m)
+          );
+        }
+        window.addEventListener(
+          'unhandledrejection',
+          function (e) {
+            if (isExt(e.reason)) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (isExt(e.error || e.message, e.filename)) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BreatheWise — Intelligent Clean-Air Companion</title>
+    <meta
+      name="description"
+      content="Know Your Air. Protect Your Family. Make Every Action Count. Context-aware air quality guidance, personalized daily breathing plans, indoor air coaching, and transparent impact tracking."
+    />
+    <meta property="og:title" content="BreatheWise — Intelligent Clean-Air Companion" />
+    <meta
+      property="og:description"
+      content="Know Your Air. Protect Your Family. Make Every Action Count. Personalized family air quality protection and sustainable lifestyle guidance."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F7F9F8] text-[#11221C] antialiased selection:bg-[#14532D]/15 selection:text-[#14532D]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

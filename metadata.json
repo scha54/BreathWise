@@ -1,0 +1,6 @@
+{
+  "name": "BreatheWise",
+  "description": "Know Your Air. Protect Your Family. Make Every Action Count. A context-aware air quality and sustainable lifestyle companion powered by deterministic decision intelligence and Google Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
